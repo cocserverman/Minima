@@ -1,21 +1,36 @@
--- Minima: HWiNFO reader, GPU picker and widget resizer.
+-- Minima 2.0: metrics reader, GPU picker and widget resizer.
+--
+-- MetricsMode (Variables.inc): "Self" = Windows counters (default),
+-- "HWiNFO" = read HWiNFO's gadget registry slots (fallback).
 --
 -- Mode option on the Script measure:
---   Read (default)  find a HWiNFO reading by label (+ optional sensor filter)
+--   Read (default)  return a reading: native measure when Self, HWiNFO slot when HWiNFO
+--   Active          1 = show dGPU (B), 0 = show iGPU (A)
 --   Pick            return one of two other measures, chosen by a selector
+--   Manage          disable the unused source measures for the current mode
 --   None            no value; used only to host the Scale functions
 --
 -- Read options:
+--   Native   native measure to read when MetricsMode=Self
 --   Slots    number of mHwLabelN / mHwSensorN / mHwValueN sets   default 10
---   Labels   reading labels separated by | (priority order)
+--   Labels   HWiNFO reading labels separated by | (priority order)
 --   Sensor   sensor-name substrings separated by | (optional filter)
 --   Clamp    upper limit (0 = none)                              default 0
 --   Fallback measure to use when nothing usable was found (optional)
+--
+-- Active options:
+--   ILoad, DLoad, DTemp   iGPU load, dGPU load, dGPU temp measures
+--   IExists, DExists      optional 0/1 presence measures (Self mode)
+--   Threshold             dGPU load (%) that counts as in use
 --
 -- Pick options:
 --   Select   measure name; a value >= 1 picks B, otherwise A
 --   A, B     measure names to pick from
 --   TagA/B   text returned by Tag()   defaults iGPU / dGPU
+--
+-- Manage options:
+--   Slots           number of HWiNFO registry slot sets
+--   NativeMeasures  comma-separated native measure names
 --
 -- Functions for meters:
 --   Num()   "37" or "--"          Temp()  "52 C" or "--"      Tag()  "iGPU"/"dGPU"
@@ -43,10 +58,16 @@ local function firstNumber(text)
 end
 
 local function measureValue(name)
-  if name == '' then return -1 end
+  if name == nil or name == '' then return -1 end
   local m = SKIN:GetMeasure(name)
   if m then return m:GetValue() end
   return -1
+end
+
+local function getMetricsMode()
+  local m = tostring(SKIN:GetVariable('MetricsMode', 'Self')):lower()
+  if m == 'hwinfo' then return 'hwinfo' end
+  return 'self'
 end
 
 local function sensorOk(sensorText)
@@ -58,20 +79,28 @@ local function sensorOk(sensorText)
   return false
 end
 
-function Initialize()
-  mode       = SELF:GetOption('Mode', 'Read'):lower()
-  slots      = tonumber(SELF:GetOption('Slots', '10')) or 10
-  clamp      = tonumber(SELF:GetOption('Clamp', '0')) or 0
-  wanted     = splitList(SELF:GetOption('Labels', ''))
-  sensors    = splitList(SELF:GetOption('Sensor', ''))
-  fallback   = SELF:GetOption('Fallback', '')
-  selectName = SELF:GetOption('Select', '')
-  nameA      = SELF:GetOption('A', '')
-  nameB      = SELF:GetOption('B', '')
-  tagA       = SELF:GetOption('TagA', 'iGPU')
-  tagB       = SELF:GetOption('TagB', 'dGPU')
-  current    = -1
-  usingB     = false
+local function disableMeasure(name)
+  local m = SKIN:GetMeasure(name)
+  if m then m:Disable() end
+end
+
+local function readNative()
+  return measureValue(nameNative)
+end
+
+local function manageSources()
+  local mm = getMetricsMode()
+  if mm == 'hwinfo' then
+    for item in nativeList:gmatch('[^,]+') do
+      disableMeasure(trim(item))
+    end
+  else
+    for i = 0, slots - 1 do
+      disableMeasure('mHwLabel' .. i)
+      disableMeasure('mHwSensor' .. i)
+      disableMeasure('mHwValue' .. i)
+    end
+  end
 end
 
 local function readHwinfo()
@@ -99,9 +128,60 @@ local function readHwinfo()
   return nil
 end
 
+function Initialize()
+  mode         = SELF:GetOption('Mode', 'Read'):lower()
+  slots        = tonumber(SELF:GetOption('Slots', '10')) or 10
+  clamp        = tonumber(SELF:GetOption('Clamp', '0')) or 0
+  wanted       = splitList(SELF:GetOption('Labels', ''))
+  sensors      = splitList(SELF:GetOption('Sensor', ''))
+  fallback     = SELF:GetOption('Fallback', '')
+  selectName   = SELF:GetOption('Select', '')
+  nameA        = SELF:GetOption('A', '')
+  nameB        = SELF:GetOption('B', '')
+  tagA         = SELF:GetOption('TagA', 'iGPU')
+  tagB         = SELF:GetOption('TagB', 'dGPU')
+  nameNative   = SELF:GetOption('Native', '')
+  nameILoad    = SELF:GetOption('ILoad', '')
+  nameDLoad    = SELF:GetOption('DLoad', '')
+  nameDTemp    = SELF:GetOption('DTemp', '')
+  nameIExists  = SELF:GetOption('IExists', '')
+  nameDExists  = SELF:GetOption('DExists', '')
+  threshold    = tonumber(SELF:GetOption('Threshold', '5')) or 5
+  nativeList   = SELF:GetOption('NativeMeasures', '')
+  current      = -1
+  usingB       = false
+
+  if mode == 'manage' then
+    manageSources()
+  end
+end
+
 function Update()
-  if mode == 'none' then
+  if mode == 'none' or mode == 'manage' then
     return 0
+  end
+
+  local mm = getMetricsMode()
+
+  if mode == 'active' then
+    local il = measureValue(nameILoad)
+    local dl = measureValue(nameDLoad)
+    local dt = measureValue(nameDTemp)
+    if mm == 'hwinfo' then
+      usingB = (il < 0) or (dt > 0 and dl >= threshold)
+    else
+      local ie = measureValue(nameIExists)
+      local de = measureValue(nameDExists)
+      if de >= 1 and ie < 1 then
+        usingB = true
+      elseif de >= 1 and dt > 0 and dl >= threshold then
+        usingB = true
+      else
+        usingB = false
+      end
+    end
+    current = usingB and 1 or 0
+    return current
   end
 
   if mode == 'pick' then
@@ -110,7 +190,13 @@ function Update()
     return current
   end
 
-  local v = readHwinfo()
+  local v
+  if mm == 'hwinfo' then
+    v = readHwinfo()
+  else
+    v = readNative()
+  end
+
   if (v == nil or v <= 0) and fallback ~= '' then
     local fv = measureValue(fallback)
     if fv > 0 then v = fv end

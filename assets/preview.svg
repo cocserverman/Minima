@@ -1,7 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" width="1200" height="640" role="img" aria-label="Minima widget preview with palette and type specimen">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" width="1200" height="700" role="img" aria-labelledby="t d">
+  <title id="t">Minima 2.0 — standalone suite preview</title>
+  <desc id="d">Animated preview of the Minima system monitor and its companion skins: Clock, Weather, Player, Recycle Bin and Settings. Built-in Windows counters are the default; HWiNFO stays available as an optional fallback.</desc>
   <defs>
     <style>
       text{font-family:Quicksand,'Segoe UI','Helvetica Neue',Arial,sans-serif}
+      .disp{font-family:Anurati,'Segoe UI','Helvetica Neue',Arial,sans-serif;font-weight:300}
+      .cap{font-size:9px;font-weight:700;letter-spacing:3px;fill:#858585}
       .lab{font-size:9px;font-weight:700;fill:#858585}
       .big{font-size:32px;font-weight:300;fill:#FFFFFF}
       .pct{font-size:13px;font-weight:300;fill:#B8B8B8}
@@ -9,16 +13,20 @@
       .tag{font-size:9px;font-weight:700;fill:#FF6A00;text-anchor:end}
       .track{fill:#FFFFFF;fill-opacity:.15}
       .bar{fill:#FFFFFF}
-      .cap{font-size:11px;font-weight:700;letter-spacing:4px;fill:#858585}
-      .hex{font-size:10px;font-weight:500;fill:#858585;text-anchor:middle}
-      .disp{font-family:Anurati,'Segoe UI','Helvetica Neue',Arial,sans-serif;font-weight:300}
+      .card{fill:#151515;stroke:#252525}
+      .meta{font-size:8px;font-weight:700;letter-spacing:2px;fill:#858585;text-anchor:end}
     </style>
   </defs>
 
-  <rect x="0.5" y="0.5" width="1199" height="639" rx="20" fill="#101010" stroke="#252525"/>
+  <rect x="0.5" y="0.5" width="1199" height="699" rx="20" fill="#101010" stroke="#252525"/>
 
-  <!-- ===== Widget mock ===== -->
-  <g transform="translate(110 70) scale(1.4)">
+  <!-- ===== Header ===== -->
+  <text x="54" y="46" font-size="11" font-weight="700" letter-spacing="4" fill="#858585"><tspan fill="#FFFFFF">MINIMA</tspan> / STANDALONE SUITE</text>
+  <text x="1146" y="46" text-anchor="end" font-size="11" font-weight="700" letter-spacing="4" fill="#858585">V2.0</text>
+  <line x1="54" y1="64" x2="1146" y2="64" stroke="#252525"/>
+
+  <!-- ===== Main widget ===== -->
+  <g transform="translate(54 92)">
     <rect width="348" height="386" rx="4" fill="#151515" stroke="#252525"/>
     <text class="disp" x="24" y="52" font-size="30" letter-spacing="6" fill="#FFFFFF">SYSTEM</text>
 
@@ -28,7 +36,7 @@
     <text class="side" x="324" y="119">48 C</text>
     <rect class="track" x="24" y="138" width="300" height="2"/>
     <rect class="bar" x="24" y="138" width="36" height="2">
-      <animate attributeName="width" values="36;78;24;54;36" dur="8s" repeatCount="indefinite"/>
+      <animate attributeName="width" values="36;68;24;54;36" dur="8s" repeatCount="indefinite"/>
     </rect>
 
     <!-- RAM -->
@@ -49,7 +57,9 @@
       <text class="big" x="24" y="267">3<tspan class="pct">%</tspan></text>
       <text class="side" x="324" y="267">47 C</text>
       <rect class="track" x="24" y="286" width="300" height="2"/>
-      <rect class="bar" x="24" y="286" width="9" height="2"/>
+      <rect class="bar" x="24" y="286" width="9" height="2">
+        <animate attributeName="width" values="9;21;12;9" dur="4s" repeatCount="indefinite"/>
+      </rect>
     </g>
 
     <!-- GPU state B: dGPU -->
@@ -60,7 +70,9 @@
       <text class="big" x="24" y="267">71<tspan class="pct">%</tspan></text>
       <text class="side" x="324" y="267">63 C</text>
       <rect class="track" x="24" y="286" width="300" height="2"/>
-      <rect class="bar" x="24" y="286" width="213" height="2"/>
+      <rect class="bar" x="24" y="286" width="213" height="2">
+        <animate attributeName="width" values="213;231;198;213" dur="5s" repeatCount="indefinite"/>
+      </rect>
     </g>
 
     <!-- Storage -->
@@ -71,31 +83,179 @@
     <rect class="bar" x="24" y="360" width="189" height="2"/>
   </g>
 
-  <!-- ===== Type + palette ===== -->
-  <text class="cap" x="680" y="104">TYPOGRAPHY</text>
-  <text class="disp" x="680" y="190" font-size="64" letter-spacing="14" fill="#FFFFFF">SYSTEM</text>
-  <text class="cap" x="680" y="218" style="letter-spacing:2px">ANURATI &#183; DISPLAY</text>
+  <!-- ===== Metrics source card ===== -->
+  <g transform="translate(54 496)">
+    <rect class="card" width="348" height="128" rx="6"/>
+    <text class="cap" x="18" y="22">METRICS SOURCE</text>
 
-  <text x="680" y="304" font-size="56" font-weight="300" fill="#FFFFFF">42<tspan font-size="24" fill="#B8B8B8">%</tspan></text>
-  <text class="cap" x="680" y="332" style="letter-spacing:2px">QUICKSAND &#183; NUMBERS &amp; LABELS</text>
+    <circle cx="24" cy="44" r="4" fill="#FF6A00">
+      <animate attributeName="r" values="4;9;4" dur="2.4s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values=".45;0;.45" dur="2.4s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="24" cy="44" r="4" fill="#FF6A00"/>
+    <text x="38" y="49" font-size="11" font-weight="700" fill="#FFFFFF">Built-in Windows counters</text>
+    <text x="330" y="49" text-anchor="end" font-size="8" font-weight="700" letter-spacing="1.5" fill="#FF6A00">DEFAULT</text>
+    <text x="38" y="64" font-size="8.5" fill="#9A9A9A">Rainmeter built-ins + Windows performance counters.</text>
 
-  <text class="cap" x="680" y="402">PALETTE</text>
-  <g stroke="#252525" stroke-width="1">
-    <rect x="680"  y="422" width="56" height="56" fill="#FFFFFF"/>
-    <rect x="748"  y="422" width="56" height="56" fill="#EAEAEA"/>
-    <rect x="816"  y="422" width="56" height="56" fill="#B8B8B8"/>
-    <rect x="884"  y="422" width="56" height="56" fill="#858585"/>
-    <rect x="952"  y="422" width="56" height="56" fill="#252525"/>
-    <rect x="1020" y="422" width="56" height="56" fill="#101010"/>
-    <rect x="1088" y="422" width="56" height="56" fill="#FF6A00" stroke="none"/>
+    <circle cx="24" cy="88" r="4" fill="#5A5A5A"/>
+    <text x="38" y="93" font-size="11" font-weight="700" fill="#B8B8B8">HWiNFO fallback</text>
+    <text x="330" y="93" text-anchor="end" font-size="8" font-weight="700" letter-spacing="1.5" fill="#777777">OPTIONAL</text>
+    <text x="38" y="108" font-size="8.5" fill="#858585">Switch in Settings if a reading shows --.</text>
   </g>
-  <text class="hex" x="708"  y="500">FFFFFF</text>
-  <text class="hex" x="776"  y="500">EAEAEA</text>
-  <text class="hex" x="844"  y="500">B8B8B8</text>
-  <text class="hex" x="912"  y="500">858585</text>
-  <text class="hex" x="980"  y="500">252525</text>
-  <text class="hex" x="1048" y="500">101010</text>
-  <text class="hex" x="1116" y="500">FF6A00</text>
 
-  <text x="680" y="560" font-size="13" font-weight="500" fill="#B8B8B8">Monochrome by design. One orange accent says which GPU is working.</text>
+  <!-- ===== Clock card ===== -->
+  <g transform="translate(432 92)">
+    <rect class="card" width="330" height="150" rx="6"/>
+    <text class="cap" x="18" y="22">CLOCK</text>
+    <text class="meta" x="312" y="22">24H</text>
+    <text class="disp" x="165" y="76" text-anchor="middle" font-size="30" letter-spacing="4" fill="#FFFFFF">MONDAY</text>
+    <text x="165" y="98" text-anchor="middle" font-size="9.5" font-weight="600" letter-spacing="2" fill="#B8B8B8">29 DECEMBER, 2026.</text>
+    <text x="165" y="126" text-anchor="middle" font-size="12" font-weight="500" letter-spacing="2" fill="#EAEAEA">- 19<tspan><animate attributeName="opacity" values="1;0.2;1" dur="2s" repeatCount="indefinite"/>:</tspan>42 -</text>
+  </g>
+
+  <!-- ===== Weather card ===== -->
+  <g transform="translate(778 92)">
+    <rect class="card" width="368" height="150" rx="6"/>
+    <text class="cap" x="18" y="22">WEATHER</text>
+    <text class="meta" x="350" y="22">SPXX0050</text>
+
+    <!-- Sun -->
+    <g transform="translate(64 84)">
+      <g>
+        <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="30s" repeatCount="indefinite"/>
+        <g stroke="#FF6A00" stroke-width="1.6" stroke-linecap="round" opacity=".85">
+          <line x1="0" y1="-18" x2="0" y2="-24"/>
+          <line x1="12.7" y1="-12.7" x2="17" y2="-17"/>
+          <line x1="18" y1="0" x2="24" y2="0"/>
+          <line x1="12.7" y1="12.7" x2="17" y2="17"/>
+          <line x1="0" y1="18" x2="0" y2="24"/>
+          <line x1="-12.7" y1="12.7" x2="-17" y2="17"/>
+          <line x1="-18" y1="0" x2="-24" y2="0"/>
+          <line x1="-12.7" y1="-12.7" x2="-17" y2="-17"/>
+        </g>
+      </g>
+      <circle cx="0" cy="0" r="11.5" fill="#FF6A00"/>
+    </g>
+
+    <!-- Cloud (drifts gently in front of the sun) -->
+    <g transform="translate(74 92)">
+      <g fill="#EAEAEA" fill-opacity=".92">
+        <animateTransform attributeName="transform" type="translate" values="-4 0;4 0;-4 0" dur="9s" repeatCount="indefinite"/>
+        <ellipse cx="-8" cy="4" rx="18" ry="12"/>
+        <ellipse cx="8" cy="-1" rx="16" ry="14"/>
+        <ellipse cx="22" cy="5" rx="12" ry="10"/>
+        <rect x="-26" y="4" width="60" height="13" rx="6.5"/>
+      </g>
+    </g>
+
+    <text x="138" y="94" font-size="36" font-weight="300" fill="#FFFFFF">21°C</text>
+    <text x="140" y="116" font-size="9" font-weight="700" letter-spacing="2" fill="#B8B8B8">MOSTLY CLOUDY</text>
+
+    <line x1="282" y1="54" x2="282" y2="118" stroke="#FFFFFF" stroke-opacity=".08"/>
+    <text class="lab" x="300" y="70" font-size="8" letter-spacing="1.5" fill="#858585">HIGH</text>
+    <text x="300" y="88" font-size="13" font-weight="500" fill="#EAEAEA">24°C</text>
+    <text class="lab" x="300" y="108" font-size="8" letter-spacing="1.5" fill="#858585">LOW</text>
+    <text x="300" y="126" font-size="13" font-weight="500" fill="#EAEAEA">15°C</text>
+  </g>
+
+  <!-- ===== Player card ===== -->
+  <g transform="translate(432 258)">
+    <rect class="card" width="430" height="150" rx="6"/>
+    <text class="cap" x="18" y="22">PLAYER</text>
+    <text class="meta" x="412" y="22">NOW PLAYING</text>
+
+    <text x="215" y="52" text-anchor="middle" font-size="9" font-weight="700" letter-spacing="2" fill="#B8B8B8">TAME IMPALA</text>
+    <text x="215" y="72" text-anchor="middle" font-size="12.5" font-weight="600" letter-spacing="1.2" fill="#FFFFFF">THE LESS I KNOW THE BETTER</text>
+
+    <text x="18" y="94" font-size="9" fill="#858585">0:42</text>
+    <text x="412" y="94" text-anchor="end" font-size="9" fill="#858585">-2:54</text>
+
+    <rect x="18" y="102" width="394" height="2" rx="1" fill="#FFFFFF" fill-opacity=".15"/>
+    <rect x="18" y="102" width="92" height="2" rx="1" fill="#FFFFFF">
+      <animate attributeName="width" values="92;176;132;92" dur="12s" repeatCount="indefinite"/>
+    </rect>
+    <circle cx="110" cy="103" r="7" fill="#FFFFFF" fill-opacity=".18">
+      <animate attributeName="r" values="6;10;6" dur="3s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="110" cy="103" r="3" fill="#FFFFFF">
+      <animate attributeName="cx" values="110;194;150;110" dur="12s" repeatCount="indefinite"/>
+    </circle>
+
+    <!-- Controls -->
+    <path d="M 178 120 L 170 126 L 178 132 Z M 188 120 L 180 126 L 188 132 Z" fill="#FF6A00"/>
+    <circle cx="215" cy="126" r="13" fill="none" stroke="#FF6A00" stroke-width="1">
+      <animate attributeName="r" values="13;20" dur="2s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values=".5;0" dur="2s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="215" cy="126" r="13" fill="#FF6A00"/>
+    <path d="M 211 119 L 223 126 L 211 133 Z" fill="#101010"/>
+    <path d="M 242 120 L 250 126 L 242 132 Z M 252 120 L 260 126 L 252 132 Z" fill="#FF6A00"/>
+  </g>
+
+  <!-- ===== Recycle Bin card ===== -->
+  <g transform="translate(878 258)">
+    <rect class="card" width="268" height="150" rx="6"/>
+    <text class="cap" x="18" y="22">RECYCLE BIN</text>
+    <text class="meta" x="250" y="22">ALL DRIVES</text>
+
+    <g transform="translate(66 86)">
+      <animate attributeName="opacity" values="1;.78;1" dur="5s" repeatCount="indefinite"/>
+      <path d="M -8 -24 A 8 8 0 0 1 8 -24" fill="none" stroke="#FF6A00" stroke-width="2" stroke-linecap="round"/>
+      <line x1="-22" y1="-20" x2="22" y2="-20" stroke="#FF6A00" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M -17 -12 L -13 24 Q -12 29 -7 29 L 7 29 Q 12 29 13 24 L 17 -12 Z" fill="#FF6A00" fill-opacity=".08" stroke="#FF6A00" stroke-width="2" stroke-linejoin="round"/>
+      <line x1="-7" y1="-4" x2="-5" y2="21" stroke="#FF6A00" stroke-width="1.5" stroke-linecap="round" opacity=".7"/>
+      <line x1="0" y1="-4" x2="0" y2="21" stroke="#FF6A00" stroke-width="1.5" stroke-linecap="round" opacity=".7"/>
+      <line x1="7" y1="-4" x2="5" y2="21" stroke="#FF6A00" stroke-width="1.5" stroke-linecap="round" opacity=".7"/>
+    </g>
+
+    <text x="140" y="74" text-anchor="middle" font-size="8" font-weight="700" letter-spacing="1.5" fill="#858585">FILES</text>
+    <text x="140" y="104" text-anchor="middle" font-size="26" font-weight="300" fill="#FFFFFF">9</text>
+    <text x="214" y="74" text-anchor="middle" font-size="8" font-weight="700" letter-spacing="1.5" fill="#858585">SIZE</text>
+    <text x="214" y="102" text-anchor="middle" font-size="15" font-weight="500" fill="#FFFFFF">10 GB</text>
+  </g>
+
+  <!-- ===== Settings card ===== -->
+  <g transform="translate(432 424)">
+    <rect class="card" width="714" height="202" rx="6"/>
+    <text class="cap" x="18" y="22">SETTINGS</text>
+    <text class="meta" x="696" y="22">SUITE CONTROL PANEL</text>
+    <line x1="18" y1="34" x2="696" y2="34" stroke="#FFFFFF" stroke-opacity=".07"/>
+
+    <!-- Left: system monitor mode -->
+    <text x="24" y="56" font-size="9" font-weight="700" letter-spacing="2" fill="#FF6A00">SYSTEM MONITOR</text>
+    <text x="24" y="76" font-size="8" font-weight="700" letter-spacing="1.2" fill="#858585">ACTIVE SOURCE</text>
+    <text x="118" y="76" font-size="10" font-weight="700" fill="#FFFFFF">Built-in Windows counters (default)</text>
+
+    <rect x="24" y="84" width="360" height="36" rx="4" fill="#FF6A00" fill-opacity=".07" stroke="#FF6A00" stroke-opacity=".3"/>
+    <circle cx="38" cy="96" r="3" fill="#FF6A00">
+      <animate attributeName="r" values="3;8;3" dur="2.4s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values=".5;0;.5" dur="2.4s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="38" cy="96" r="3" fill="#FF6A00"/>
+    <text x="50" y="100" font-size="10.5" font-weight="700" fill="#FF6A00">* Built-in counters (default)</text>
+    <text x="50" y="114" font-size="8" fill="#9A9A9A">Windows counters only. No app needed.</text>
+
+    <circle cx="38" cy="138" r="3" fill="#777777"/>
+    <text x="50" y="142" font-size="10.5" font-weight="700" fill="#B8B8B8">* HWiNFO fallback</text>
+    <text x="50" y="156" font-size="8" fill="#858585">Reads flagged sensors. Use if a reading shows --.</text>
+
+    <text x="24" y="184" font-size="8" fill="#777777">Changes are saved to @Resources\Variables.inc automatically.</text>
+
+    <line x1="400" y1="48" x2="400" y2="184" stroke="#FFFFFF" stroke-opacity=".08"/>
+
+    <!-- Right: HWiNFO fallback guide -->
+    <text x="420" y="56" font-size="9" font-weight="700" letter-spacing="1.5" fill="#FFFFFF">HWiNFO FALLBACK SETUP</text>
+    <text x="420" y="76" font-size="8.5" fill="#C8C8C8">1. Install HWiNFO64 and start in Sensors-only mode.</text>
+    <text x="420" y="92" font-size="8.5" fill="#C8C8C8">2. Right-click a reading → "Report value in Gadget".</text>
+    <text x="430" y="108" font-size="8" fill="#9A9A9A">CPU Package / Core Max · GPU Core Load · GPU Temperature</text>
+    <text x="430" y="124" font-size="8" fill="#9A9A9A">Hybrid laptops: flag both GPUs; Minima separates them.</text>
+    <text x="420" y="140" font-size="8.5" fill="#C8C8C8">3. Start with Windows + Minimize Sensors on Startup.</text>
+    <text x="420" y="156" font-size="8.5" fill="#C8C8C8">4. Click HWiNFO fallback above, then refresh all skins.</text>
+    <text x="420" y="176" font-size="8" fill="#858585">Values are read from HKCU\Software\HWiNFO64\VSB.</text>
+  </g>
+
+  <!-- ===== Footer ===== -->
+  <line x1="54" y1="646" x2="1146" y2="646" stroke="#252525"/>
+  <text x="54" y="668" font-size="9" font-weight="700" letter-spacing="2" fill="#858585">RAINMETER 4.5+ · WINDOWS 10 / 11</text>
+  <text x="1146" y="668" text-anchor="end" font-size="9" font-weight="700" letter-spacing="2" fill="#858585">BUILT-IN COUNTERS BY DEFAULT · HWiNFO FALLBACK OPTIONAL</text>
 </svg>

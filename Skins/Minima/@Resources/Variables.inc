@@ -1,10 +1,18 @@
 ; ============================================================
-;  Minima - user settings.
+;  Minima 2.0 - shared settings for the whole suite.
 ;  Edit freely. When packaged with "Variable files" enabled,
 ;  your edits survive skin updates.
 ;  NOTE: comments must be on their own line (no inline comments).
 ; ============================================================
 [Variables]
+
+; ============================================================
+;  SYSTEM MONITOR
+; ============================================================
+
+; Metrics source: Self (built-in Windows counters, default) or HWiNFO (fallback).
+; Switch it in Minima Settings, or edit it here and refresh all skins.
+MetricsMode=Self
 
 ; Drive shown in the STORAGE row
 Drive=C:
@@ -14,7 +22,16 @@ Drive=C:
 ; You can also edit it by hand (0.6 to 2.5), then Refresh the skin.
 Scale=1
 
-; ----- HWiNFO -----
+; ----- NATIVE COUNTERS (MetricsMode=Self) -----
+; Windows thermal zone instances used for temperatures.
+; CpuZone falls back to the hottest zone automatically if it is missing.
+CpuZone=\_TZ.CPUZ
+GpuIGfxZone=\_TZ.GFXZ
+
+; The dGPU counts as "in use" when it is awake and at or above this load (%)
+GpuThreshold=5
+
+; ----- HWiNFO FALLBACK (MetricsMode=HWiNFO) -----
 ; Registry key HWiNFO writes flagged sensors to
 HwRegKey=Software\HWiNFO64\VSB
 
@@ -32,14 +49,13 @@ HwGpuTempLabel=GPU Temperature|GPU Core Temperature
 HwIGpuSensor=iGPU|Intel UHD|Intel Iris|Intel Xe|Intel HD
 HwDGpuSensor=dGPU|NVIDIA
 
-; The dGPU counts as "in use" when it is awake and at or above this load (%)
-GpuThreshold=5
-
-; Fonts (fall back to a system font automatically if not installed)
+; ----- FONTS -----
+; Bundled in @Resources\Fonts and loaded by Rainmeter.
 FontTitle=Anurati
 FontBody=Quicksand
 
-; Colors - Mond-style monochrome (hex RRGGBB or RRGGBBAA)
+; ----- MINIMA COLORS -----
+; Mond-style monochrome (hex RRGGBB or RRGGBBAA)
 ColText=FFFFFF
 ColSoft=EAEAEA
 ColMuted=B8B8B8
@@ -51,7 +67,7 @@ ColAccent=FF6A00
 ; Alpha 1 = invisible but still draggable. Try 16,16,16,170 for a dark panel.
 ColBg=0,0,0,1
 
-; ----- LAYOUT (all values scale with Scale) -----
+; ----- MINIMA LAYOUT (all values scale with Scale) -----
 ; Base numbers are the 1.0x sizes. Change the number before *, not Scale.
 ; If you change W or P, also update SkinW (= W + 2*P).
 ; SkinH = Y4 + OffBar + BarH + P.
@@ -81,3 +97,32 @@ PctGap=(2*#Scale#)
 DotSize=(5*#Scale#)
 DotGap=(5*#Scale#)
 DotNudge=(3*#Scale#)
+
+; ============================================================
+;  SUITE SKINS (Clock / Player / Recycle Bin / Weather / Settings)
+;  These are the Mond-compatible options used by the companion skins.
+; ============================================================
+
+; Language file in @Resources\Language (English, French, Serbian)
+Language=English
+
+; Weather location code used by the Weather skin
+Location=SPXX0050
+
+; Weather unit: m = Celsius, f = Fahrenheit
+Unit=m
+
+; Mouse wheel resize step for companion skins
+ScrollMouseIncrement=0.1
+
+; Clock: H = 24 hour, #I = 12 hour
+Format=H
+Hidden=0
+Hidden2=1
+
+; Music player used by the Player skin
+Player=Winamp
+
+; Companion skin colors, R,G,B (edited by Minima Settings)
+TextColor=255,255,255
+ButtonColor=250,126,0
